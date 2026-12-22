@@ -3074,7 +3074,7 @@ component AuditView inherits VerticalBox {
             y: 16px;
             width: parent.width - 32px;
             height: parent.height - 32px;
-            viewport-height: audit-text.preferred-height + 20px;
+            content-height: audit-text.preferred-height + 20px;
 
             audit-text := Text {
                 text: AppState.audit-entries != "" ? AppState.audit-entries : "Load entries to view";
@@ -3508,7 +3508,7 @@ export component MainWindow inherits Window {
             Flickable {
                 width: parent.width;
                 height: parent.height - 32px; // Leave room for status bar
-                viewport-height: content-area.preferred-height;
+                content-height: content-area.preferred-height;
 
                 content-area := VerticalBox {
                     width: parent.width;

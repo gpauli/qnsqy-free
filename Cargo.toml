@@ -75,12 +75,10 @@ argon2.workspace = true
 aes-gcm.workspace = true
 chacha20poly1305.workspace = true
 zstd.workspace = true
-tempfile.workspace = true
 tar.workspace = true
 once_cell.workspace = true
 scopeguard.workspace = true
 base64.workspace = true
-unicode-normalization.workspace = true
 rand_core.workspace = true
 hkdf.workspace = true
 sha2.workspace = true
@@ -122,11 +120,12 @@ edition = "2021"
 authors = ["QNSQY Team"]
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/qnsqy/qnsqy"
-keywords = ["encryption", "cryptography", "post-quantum", "security"]
-categories = ["cryptography", "command-line-utilities"]
+
+[lints]
+workspace = true
 
 [workspace.lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)', 'cfg(feature, values("hsm", "fido2", "slh-dsa", "no-license-keys", "tier-pro", "tier-enterprise"))'] }
 
 [workspace.dependencies]
 # Core library
@@ -134,7 +133,7 @@ qnsqy-core = { path = "crates/qnsqy-core" }
 
 # Post-quantum cryptography (FIPS 203/204/205)
 ml-kem = { version = "0.2.1", default-features = false }
-ml-dsa = { version = "0.1.0-rc.3", default-features = false, features = ["rand_core"] }
+ml-dsa = { version = "=0.1.0-rc.4", default-features = false, features = ["rand_core"] }
 slh-dsa = { version = "0.2.0-rc.1", default-features = false }
 kem = { version = "0.3.0-pre.0", default-features = false }
 rand_core = { version = "0.6" }
@@ -182,7 +181,6 @@ serde_json = "1.0"
 # Utilities
 thiserror = "2.0"
 log = "0.4"
-unicode-normalization = "0.1"
 tempfile = "3.14"
 tar = "0.4"
 chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
@@ -222,10 +220,6 @@ criterion = "0.5"
 dudect-bencher = "0.6"
 assert_cmd = "2.0"
 predicates = "3.1"
-
-[[bench]]
-name = "pqc_benchmarks"
-harness = false
 
 [profile.release]
 opt-level = 3

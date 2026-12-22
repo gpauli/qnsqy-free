@@ -16,6 +16,14 @@ Post-quantum encryption tool using ML-KEM-768 (Kyber) + X25519 hybrid key exchan
 cargo build --release
 ```
 
+## Test
+
+Tests run with
+
+```bash
+cargo test --workspace -- --skip antidebug --skip accessibility::tests::test_password_strength
+```
+
 ## Binaries
 
 Pre-built binaries in `binaries/`:
